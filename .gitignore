@@ -1,0 +1,15 @@
+# PlatformIO / Arduino
+.pio/
+.vscode/
+*.o
+*.hex
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Sistema
+.DS_Store
+Thumbs.db
