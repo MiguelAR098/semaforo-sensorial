@@ -1,0 +1,13 @@
+{
+  "name": "semaforo-sensorial-backend-teste",
+  "version": "1.0.0",
+  "description": "Backend de teste (Express) para validar o firmware do Semáforo Sensorial",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

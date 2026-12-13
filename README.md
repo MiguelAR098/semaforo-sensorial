@@ -63,8 +63,14 @@ semaforo-sensorial/
 │   ├── prototipo-final/       # código que rodou no protótipo apresentado (HW-485 + WS2812B)
 │   └── mock-simulacao/        # primeira versão, com dados de dB simulados (mock)
 ├── backend-simulado/          # backend em Flask + dashboard, usado nos testes de integração
+├── backend-teste-node/        # backend de teste em Node/Express com o contrato final da API
 └── docs/
-    └── diario-de-bordo.md     # diário de desenvolvimento, dia a dia
+    ├── diario-de-bordo.md         # diário de desenvolvimento, dia a dia
+    ├── explicacao-do-codigo.md    # o código explicado passo a passo + ligações do circuito
+    ├── calibracao-sensor.md       # como calibrar o HW-485 e por que usar pico a pico
+    ├── comunicacao-http-esp32.md  # contrato da API e como o ESP32 envia os dados
+    ├── evolucao-do-firmware.md    # como o código evoluiu, etapa por etapa
+    └── problemas-e-solucoes.md    # problemas reais, causas e soluções
 ```
 
 ### `firmware/prototipo-final`
@@ -111,6 +117,14 @@ senhas reais em um repositório público.
   provavelmente físico/no componente, e não no firmware.
 - A pinagem definitiva do microfone INMP441 (via I2S) nunca chegou a ser
   implementada, pois o componente não foi entregue a tempo.
+
+## Documentação
+
+- [Explicação do código e ligações do circuito](docs/explicacao-do-codigo.md)
+- [Calibração do sensor](docs/calibracao-sensor.md)
+- [Comunicação HTTP com o backend](docs/comunicacao-http-esp32.md)
+- [Evolução do firmware](docs/evolucao-do-firmware.md)
+- [Problemas e soluções](docs/problemas-e-solucoes.md)
 
 ## Diário de bordo
 

@@ -37,7 +37,10 @@ const char* password = "SUA_SENHA_WIFI";      // Senha da sua rede Wi-Fi
 // --- 2. CONFIGURAÇÕES DO PROJETO E ENDEREÇO DO BACK-END (AJUSTE) -------
 // -----------------------------------------------------------------------
 const int ID_DESTA_SALA = 1;
-const char* serverName = "http://IP_DO_SEU_BACKEND:3000/api/dados-sensor";
+// Endpoint do backend real: POST /leituras/esp (responde 201 Created)
+const char* serverName = "http://IP_DO_SEU_BACKEND:3000/leituras/esp";
+// Chave enviada no header x-api-key. Nunca suba a chave real ao GitHub.
+const char* API_KEY = "SUA_CHAVE_API";
 
 // -----------------------------------------------------------------------
 // --- 3. CONFIGURAÇÕES DO LED WS2812 ------------------------------------
@@ -145,7 +148,8 @@ void enviarDadosHTTP(int valorSensor) {
 
   HTTPClient http;
 
-  String jsonPayload = "{\"salaId\":" + String(ID_DESTA_SALA) + ", \"decibeis\":" + String((float)valorSensor, 0) + "}";
+  // Payload: { "id_sala": 1, "decibeis": 123.00 }  (decimal com ponto, 2 casas)
+  String jsonPayload = "{\"id_sala\":" + String(ID_DESTA_SALA) + ", \"decibeis\":" + String((float)valorSensor, 2) + "}";
 
   if (WiFi.status() != WL_CONNECTED) {
     Serial.println("ERRO: Wi-Fi desconectado. Não foi possível enviar.");
@@ -154,10 +158,15 @@ void enviarDadosHTTP(int valorSensor) {
 
   http.begin(serverName);
   http.addHeader("Content-Type", "application/json");
+  http.addHeader("x-api-key", API_KEY);
 
   int httpResponseCode = http.POST(jsonPayload);
 
-  if (httpResponseCode > 0) {
+  Serial.print("Payload JSON enviado: ");
+  Serial.println(jsonPayload);
+
+  // Sucesso esperado: 201 (Created); qualquer 2xx é aceito
+  if (httpResponseCode >= 200 && httpResponseCode <= 299) {
     Serial.print("HTTP OK. Codigo: ");
     Serial.println(httpResponseCode);
   } else {
